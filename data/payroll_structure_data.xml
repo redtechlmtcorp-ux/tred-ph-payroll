@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <data>
+        <record id="payroll_structure_ph_regular" model="hr.payroll.structure">
+            <field name="name">PH - Regular Employee</field>
+            <field name="code">PH_REG</field>
+            <field name="note">Standard Philippine private-sector structure with SSS, PhilHealth, Pag-IBIG and BIR WHT.</field>
+        </record>
+        <record id="payroll_structure_ph_minimum" model="hr.payroll.structure">
+            <field name="name">PH - Minimum Wage Earner</field>
+            <field name="code">PH_MWE</field>
+            <field name="note">Minimum-wage earner: tax-exempt per Section 24(A)(2)(b), but still subject to SSS/PhilHealth/Pag-IBIG.</field>
+        </record>
+        <record id="payroll_structure_ph_13th" model="hr.payroll.structure">
+            <field name="name">PH - 13th Month Pay</field>
+            <field name="code">PH_13TH</field>
+            <field name="note">Used by the 13th-month wizard. Computes Total Basic / 12 and applies PHP 90,000 tax-exempt cap.</field>
+        </record>
+    </data>
+</odoo>

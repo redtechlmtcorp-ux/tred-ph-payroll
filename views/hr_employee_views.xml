@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_ph_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.ph.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="PH Payroll" name="ph_payroll" groups="hr.group_hr_user">
+                    <group>
+                        <group string="Government IDs">
+                            <field name="ph_tin"/>
+                            <field name="ph_sss_no"/>
+                            <field name="ph_philhealth_no"/>
+                            <field name="ph_pagibig_no"/>
+                        </group>
+                        <group string="Payroll Options">
+                            <field name="ph_sss_voluntary"/>
+                            <field name="ph_tax_exempt"/>
+                            <field name="payroll_bank_account_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

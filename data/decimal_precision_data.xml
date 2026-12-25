@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <data>
+        <!--
+            Odoo Enterprise hr_payroll previously defined these decimal.precision
+            records. CE 18 no longer ships hr_payroll, so we recreate them here.
+            Referenced by fields.Float(digits='Payroll') and digits='Payroll Rate'
+            across the module.
+        -->
+        <record id="decimal_payroll" model="decimal.precision">
+            <field name="name">Payroll</field>
+            <field name="digits">2</field>
+        </record>
+        <record id="decimal_payroll_rate" model="decimal.precision">
+            <field name="name">Payroll Rate</field>
+            <field name="digits">4</field>
+        </record>
+    </data>
+</odoo>

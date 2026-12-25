@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-level menu -->
+    <menuitem id="menu_payroll_root"
+              name="Payroll"
+              sequence="60"
+              web_icon="tred_ph_payroll,static/description/icon.png"
+              groups="group_payroll_user"/>
+
+    <!-- Payslips section -->
+    <menuitem id="menu_payroll_payslips"
+              name="Payslips"
+              parent="menu_payroll_root"
+              sequence="10"/>
+
+    <menuitem id="menu_payroll_payslips_all"
+              name="All Payslips"
+              parent="menu_payroll_payslips"
+              action="action_hr_payslip"
+              sequence="10"/>
+
+    <menuitem id="menu_payroll_batches"
+              name="Payroll Batches"
+              parent="menu_payroll_payslips"
+              action="action_hr_payslip_run"
+              sequence="20"/>
+
+    <menuitem id="menu_payroll_batch_wizard"
+              name="Generate Batch"
+              parent="menu_payroll_payslips"
+              action="action_payslip_batch_wizard"
+              sequence="30"/>
+
+    <menuitem id="menu_payroll_13th"
+              name="13th Month Pay"
+              parent="menu_payroll_payslips"
+              action="action_thirteenth_wizard"
+              sequence="40"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_payroll_config"
+              name="Configuration"
+              parent="menu_payroll_root"
+              sequence="90"
+              groups="group_payroll_manager"/>
+
+    <menuitem id="menu_payroll_structures"
+              name="Salary Structures"
+              parent="menu_payroll_config"
+              action="action_hr_payroll_structure"
+              sequence="10"/>
+
+    <menuitem id="menu_payroll_rules"
+              name="Salary Rules"
+              parent="menu_payroll_config"
+              action="action_hr_salary_rule"
+              sequence="20"/>
+
+    <menuitem id="menu_payroll_categories"
+              name="Rule Categories"
+              parent="menu_payroll_config"
+              action="action_payroll_category"
+              sequence="30"/>
+
+    <menuitem id="menu_payroll_stat_sss"
+              name="SSS Contribution Table"
+              parent="menu_payroll_config"
+              action="action_ph_sss_bracket"
+              sequence="50"/>
+
+    <menuitem id="menu_payroll_stat_philhealth"
+              name="PhilHealth"
+              parent="menu_payroll_config"
+              action="action_ph_philhealth"
+              sequence="60"/>
+
+    <menuitem id="menu_payroll_stat_pagibig"
+              name="Pag-IBIG"
+              parent="menu_payroll_config"
+              action="action_ph_pagibig"
+              sequence="70"/>
+
+    <menuitem id="menu_payroll_stat_bir"
+              name="BIR Withholding Tax"
+              parent="menu_payroll_config"
+              action="action_ph_bir_tax"
+              sequence="80"/>
+
+    <menuitem id="menu_payroll_settings"
+              name="Settings"
+              parent="menu_payroll_config"
+              action="action_payroll_settings"
+              sequence="100"/>
+</odoo>

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============ SSS Brackets ============ -->
+    <record id="view_ph_sss_bracket_list" model="ir.ui.view">
+        <field name="name">ph.sss.bracket.list</field>
+        <field name="model">ph.sss.bracket</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" string="SSS Brackets">
+                <field name="name"/>
+                <field name="msc_min"/>
+                <field name="msc_max"/>
+                <field name="msc"/>
+                <field name="ee_share"/>
+                <field name="er_share"/>
+                <field name="ec_share"/>
+                <field name="total"/>
+                <field name="effective_date"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_ph_sss_bracket_form" model="ir.ui.view">
+        <field name="name">ph.sss.bracket.form</field>
+        <field name="model">ph.sss.bracket</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="msc_min"/>
+                            <field name="msc_max"/>
+                            <field name="msc"/>
+                            <field name="effective_date"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="ee_share"/>
+                            <field name="er_share"/>
+                            <field name="ec_share"/>
+                            <field name="wisp_ee"/>
+                            <field name="wisp_er"/>
+                            <field name="total"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ph_sss_bracket" model="ir.actions.act_window">
+        <field name="name">SSS Contribution Table</field>
+        <field name="res_model">ph.sss.bracket</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ============ PhilHealth Config ============ -->
+    <record id="view_ph_philhealth_list" model="ir.ui.view">
+        <field name="name">ph.philhealth.config.list</field>
+        <field name="model">ph.philhealth.config</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="year"/>
+                <field name="rate"/>
+                <field name="floor"/>
+                <field name="ceiling"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_ph_philhealth_form" model="ir.ui.view">
+        <field name="name">ph.philhealth.config.form</field>
+        <field name="model">ph.philhealth.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="year"/>
+                            <field name="rate"/>
+                        </group>
+                        <group>
+                            <field name="floor"/>
+                            <field name="ceiling"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ph_philhealth" model="ir.actions.act_window">
+        <field name="name">PhilHealth Configuration</field>
+        <field name="res_model">ph.philhealth.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ============ Pag-IBIG Config ============ -->
+    <record id="view_ph_pagibig_list" model="ir.ui.view">
+        <field name="name">ph.pagibig.config.list</field>
+        <field name="model">ph.pagibig.config</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="rate_ee_low"/>
+                <field name="rate_ee_high"/>
+                <field name="rate_er"/>
+                <field name="low_threshold"/>
+                <field name="mfs_ceiling"/>
+                <field name="max_ee"/>
+                <field name="max_er"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_ph_pagibig_form" model="ir.ui.view">
+        <field name="name">ph.pagibig.config.form</field>
+        <field name="model">ph.pagibig.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Rates">
+                            <field name="name"/>
+                            <field name="rate_ee_low"/>
+                            <field name="rate_ee_high"/>
+                            <field name="rate_er"/>
+                            <field name="effective_date"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Limits">
+                            <field name="low_threshold"/>
+                            <field name="mfs_ceiling"/>
+                            <field name="max_ee"/>
+                            <field name="max_er"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ph_pagibig" model="ir.actions.act_window">
+        <field name="name">Pag-IBIG Configuration</field>
+        <field name="res_model">ph.pagibig.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ============ BIR Tax Brackets ============ -->
+    <record id="view_ph_bir_tax_list" model="ir.ui.view">
+        <field name="name">ph.bir.tax.bracket.list</field>
+        <field name="model">ph.bir.tax.bracket</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="period"/>
+                <field name="name"/>
+                <field name="min_taxable"/>
+                <field name="max_taxable"/>
+                <field name="base_tax"/>
+                <field name="rate"/>
+                <field name="excess_over"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_ph_bir_tax_form" model="ir.ui.view">
+        <field name="name">ph.bir.tax.bracket.form</field>
+        <field name="model">ph.bir.tax.bracket</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="period"/>
+                            <field name="min_taxable"/>
+                            <field name="max_taxable"/>
+                        </group>
+                        <group>
+                            <field name="base_tax"/>
+                            <field name="rate"/>
+                            <field name="excess_over"/>
+                            <field name="effective_date"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ph_bir_tax_search" model="ir.ui.view">
+        <field name="name">ph.bir.tax.bracket.search</field>
+        <field name="model">ph.bir.tax.bracket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Daily" name="f_daily" domain="[('period','=','daily')]"/>
+                <filter string="Weekly" name="f_weekly" domain="[('period','=','weekly')]"/>
+                <filter string="Bi-Weekly" name="f_biweekly" domain="[('period','=','bi_weekly')]"/>
+                <filter string="Semi-Monthly" name="f_semi" domain="[('period','=','semi_monthly')]"/>
+                <filter string="Monthly" name="f_monthly" domain="[('period','=','monthly')]"/>
+                <filter string="Annual" name="f_annual" domain="[('period','=','annual')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Period" name="g_period" context="{'group_by': 'period'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_ph_bir_tax" model="ir.actions.act_window">
+        <field name="name">BIR Withholding Tax Table</field>
+        <field name="res_model">ph.bir.tax.bracket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_ph_bir_tax_search"/>
+        <field name="context">{'search_default_g_period': 1}</field>
+    </record>
+</odoo>

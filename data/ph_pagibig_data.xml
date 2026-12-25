@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <data>
+        <record id="pagibig_default" model="ph.pagibig.config">
+            <field name="name">Pag-IBIG 2024 onwards</field>
+            <field name="rate_ee_low">1.0</field>
+            <field name="rate_ee_high">2.0</field>
+            <field name="rate_er">2.0</field>
+            <field name="low_threshold">1500.0</field>
+            <field name="mfs_ceiling">10000.0</field>
+            <field name="max_ee">200.0</field>
+            <field name="max_er">200.0</field>
+            <field name="effective_date">2024-02-01</field>
+            <field name="note">HDMF Circular 460. Verify the active ceiling before each year.</field>
+        </record>
+    </data>
+</odoo>

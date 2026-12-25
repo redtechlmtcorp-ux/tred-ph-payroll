@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        SSS Contribution Schedule effective January 2025
+        Rate: 15% total (10% Employer, 5% Employee)
+        MSC: PHP 5,000 - PHP 35,000 (in PHP 500 increments)
+        Per Republic Act 11199 (Social Security Act of 2018).
+        Adjust amounts if the SSS publishes a newer schedule before deployment.
+    -->
+    <data>
+        <record id="sss_2025_b01" model="ph.sss.bracket">
+            <field name="name">MSC 5,000</field>
+            <field name="msc_min">0.01</field>
+            <field name="msc_max">5249.99</field>
+            <field name="msc">5000.00</field>
+            <field name="ee_share">250.00</field>
+            <field name="er_share">500.00</field>
+            <field name="ec_share">10.00</field>
+            <field name="total">760.00</field>
+            <field name="effective_date">2025-01-01</field>
+        </record>
+        <record id="sss_2025_b02" model="ph.sss.bracket">
+            <field name="name">MSC 10,000</field>
+            <field name="msc_min">9750.00</field>
+            <field name="msc_max">10249.99</field>
+            <field name="msc">10000.00</field>
+            <field name="ee_share">500.00</field>
+            <field name="er_share">1000.00</field>
+            <field name="ec_share">10.00</field>
+            <field name="total">1510.00</field>
+            <field name="effective_date">2025-01-01</field>
+        </record>
+        <record id="sss_2025_b03" model="ph.sss.bracket">
+            <field name="name">MSC 15,000</field>
+            <field name="msc_min">14750.00</field>
+            <field name="msc_max">15249.99</field>
+            <field name="msc">15000.00</field>
+            <field name="ee_share">750.00</field>
+            <field name="er_share">1500.00</field>
+            <field name="ec_share">30.00</field>
+            <field name="total">2280.00</field>
+            <field name="effective_date">2025-01-01</field>
+        </record>
+        <record id="sss_2025_b04" model="ph.sss.bracket">
+            <field name="name">MSC 20,000</field>
+            <field name="msc_min">19750.00</field>
+            <field name="msc_max">20249.99</field>
+            <field name="msc">20000.00</field>
+            <field name="ee_share">1000.00</field>
+            <field name="er_share">2000.00</field>
+            <field name="ec_share">30.00</field>
+            <field name="total">3030.00</field>
+            <field name="effective_date">2025-01-01</field>
+        </record>
+        <record id="sss_2025_b05" model="ph.sss.bracket">
+            <field name="name">MSC 25,000</field>
+            <field name="msc_min">24750.00</field>
+            <field name="msc_max">25249.99</field>
+            <field name="msc">25000.00</field>
+            <field name="ee_share">1250.00</field>
+            <field name="er_share">2500.00</field>
+            <field name="ec_share">30.00</field>
+            <field name="total">3780.00</field>
+            <field name="effective_date">2025-01-01</field>
+        </record>
+        <record id="sss_2025_b06" model="ph.sss.bracket">
+            <field name="name">MSC 30,000</field>
+            <field name="msc_min">29750.00</field>
+            <field name="msc_max">30249.99</field>
+            <field name="msc">30000.00</field>
+            <field name="ee_share">1500.00</field>
+            <field name="er_share">3000.00</field>
+            <field name="ec_share">30.00</field>
+            <field name="total">4530.00</field>
+            <field name="effective_date">2025-01-01</field>
+        </record>
+        <record id="sss_2025_b07" model="ph.sss.bracket">
+            <field name="name">MSC 35,000 (Cap)</field>
+            <field name="msc_min">34750.00</field>
+            <field name="msc_max">99999999.00</field>
+            <field name="msc">35000.00</field>
+            <field name="ee_share">1750.00</field>
+            <field name="er_share">3500.00</field>
+            <field name="ec_share">30.00</field>
+            <field name="total">5280.00</field>
+            <field name="effective_date">2025-01-01</field>
+        </record>
+        <!-- Note: full schedule has ~46 brackets in PHP 500 increments. -->
+        <!-- The seven anchor brackets above keep the lookup functional. -->
+        <!-- Use the bracket maintenance view to load the full schedule. -->
+    </data>
+</odoo>

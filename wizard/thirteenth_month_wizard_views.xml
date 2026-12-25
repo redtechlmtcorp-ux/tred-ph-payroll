@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_thirteenth_wizard_form" model="ir.ui.view">
+        <field name="name">hr.payroll.thirteenth.wizard.form</field>
+        <field name="model">hr.payroll.thirteenth.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate 13th Month Pay">
+                <group>
+                    <group>
+                        <field name="year"/>
+                        <field name="payment_date"/>
+                    </group>
+                    <group>
+                        <field name="struct_id"/>
+                    </group>
+                </group>
+                <group string="Employees (leave empty to include all active contracts)">
+                    <field name="employee_ids" nolabel="1" widget="many2many_tags"/>
+                </group>
+                <p class="text-muted">
+                    The wizard sums the BASIC pay across each employee's posted payslips for the selected year and divides by 12.
+                    The PHP 90,000 tax-exempt cap is applied per BIR rules.
+                </p>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate 13th Month Pay" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_thirteenth_wizard" model="ir.actions.act_window">
+        <field name="name">Generate 13th Month Pay</field>
+        <field name="res_model">hr.payroll.thirteenth.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <data>
+
+        <!-- =====================================================================
+             PH - Regular Employee Structure Rules
+             ===================================================================== -->
+
+        <!-- BASIC PAY -->
+        <record id="rule_ph_basic" model="hr.salary.rule">
+            <field name="name">Basic Pay</field>
+            <field name="code">BASIC</field>
+            <field name="sequence">10</field>
+            <field name="category_id" ref="cat_basic"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# Compute basic from wage type and worked hours/days
+factor = payslip._period_factor()
+wd = worked_days.WORK100
+unpaid = worked_days.LEAVE_UNPAID
+if contract.wage_type == 'monthly':
+    base = contract.wage * factor
+    # subtract unpaid leave proportionally
+    if contract.working_days_per_month and unpaid.number_of_days:
+        base -= (contract.wage / contract.working_days_per_month) * unpaid.number_of_days
+elif contract.wage_type == 'daily':
+    base = contract.daily_wage * (wd.number_of_days or 0.0)
+else:  # hourly
+    base = contract.hourly_wage * (wd.number_of_hours or 0.0)
+result = max(base, 0.0)
+            </field>
+        </record>
+
+        <!-- ALLOWANCES -->
+        <record id="rule_ph_cola" model="hr.salary.rule">
+            <field name="name">COLA</field>
+            <field name="code">COLA</field>
+            <field name="sequence">20</field>
+            <field name="category_id" ref="cat_allowance"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = contract.cola &gt; 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = contract.cola * payslip._period_factor()</field>
+        </record>
+
+        <record id="rule_ph_transport" model="hr.salary.rule">
+            <field name="name">Transportation Allowance</field>
+            <field name="code">TRANSPORT</field>
+            <field name="sequence">21</field>
+            <field name="category_id" ref="cat_allowance"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = contract.transport_allowance &gt; 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = contract.transport_allowance * payslip._period_factor()</field>
+        </record>
+
+        <record id="rule_ph_meal" model="hr.salary.rule">
+            <field name="name">Meal Allowance</field>
+            <field name="code">MEAL</field>
+            <field name="sequence">22</field>
+            <field name="category_id" ref="cat_allowance"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = contract.meal_allowance &gt; 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = contract.meal_allowance * payslip._period_factor()</field>
+        </record>
+
+        <record id="rule_ph_rice" model="hr.salary.rule">
+            <field name="name">Rice Subsidy (De Minimis)</field>
+            <field name="code">RICE</field>
+            <field name="sequence">23</field>
+            <field name="category_id" ref="cat_allowance"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = contract.rice_subsidy &gt; 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# De minimis rice subsidy is tax-exempt up to PHP 2,000/month
+base = min(contract.rice_subsidy, 2000.0)
+result = base * payslip._period_factor()
+            </field>
+        </record>
+
+        <!-- OVERTIME (manual input via inputs.OT.amount or worked_days.OT) -->
+        <record id="rule_ph_overtime" model="hr.salary.rule">
+            <field name="name">Overtime Pay</field>
+            <field name="code">OT</field>
+            <field name="sequence">25</field>
+            <field name="category_id" ref="cat_allowance"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.OT.amount &gt; 0 or worked_days.OT.number_of_hours &gt; 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# Default: hourly wage * 1.25 for regular OT hours
+rate = contract.hourly_wage or (contract.wage / (contract.working_days_per_month or 22) / (contract.working_hours_per_day or 8))
+hours = worked_days.OT.number_of_hours
+manual = inputs.OT.amount
+result = (manual if manual else 0.0) + (hours * rate * 1.25)
+            </field>
+        </record>
+
+        <!-- BONUS / 13TH ADVANCE / MANUAL INPUT -->
+        <record id="rule_ph_bonus" model="hr.salary.rule">
+            <field name="name">Bonus / Other Earnings</field>
+            <field name="code">BONUS</field>
+            <field name="sequence">26</field>
+            <field name="category_id" ref="cat_allowance"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.BONUS.amount &gt; 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.BONUS.amount</field>
+        </record>
+
+        <!-- GROSS PAY -->
+        <record id="rule_ph_gross" model="hr.salary.rule">
+            <field name="name">Gross Pay</field>
+            <field name="code">GROSS</field>
+            <field name="sequence">30</field>
+            <field name="category_id" ref="cat_gross"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>
+        </record>
+
+        <!-- STATUTORY: SSS Employee -->
+        <record id="rule_ph_sss_ee" model="hr.salary.rule">
+            <field name="name">SSS Employee Contribution</field>
+            <field name="code">SSS_EE</field>
+            <field name="sequence">40</field>
+            <field name="category_id" ref="cat_statutory"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# Annualize the gross basis for the lookup, then take per-period share
+factor = payslip._period_factor() or 1.0
+monthly_basis = categories.BASIC / factor if factor else categories.BASIC
+ee = payroll.sss_ee(monthly_basis)
+result = -(ee * factor)
+            </field>
+        </record>
+
+        <!-- STATUTORY: PhilHealth Employee -->
+        <record id="rule_ph_philhealth_ee" model="hr.salary.rule">
+            <field name="name">PhilHealth Employee Contribution</field>
+            <field name="code">PHIC_EE</field>
+            <field name="sequence">41</field>
+            <field name="category_id" ref="cat_statutory"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+monthly_basis = categories.BASIC / factor if factor else categories.BASIC
+ee = payroll.philhealth_ee(monthly_basis)
+result = -(ee * factor)
+            </field>
+        </record>
+
+        <!-- STATUTORY: Pag-IBIG Employee -->
+        <record id="rule_ph_pagibig_ee" model="hr.salary.rule">
+            <field name="name">Pag-IBIG Employee Contribution</field>
+            <field name="code">HDMF_EE</field>
+            <field name="sequence">42</field>
+            <field name="category_id" ref="cat_statutory"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+monthly_basis = categories.BASIC / factor if factor else categories.BASIC
+ee = payroll.pagibig_ee(monthly_basis)
+result = -(ee * factor)
+            </field>
+        </record>
+
+        <!-- WITHHOLDING TAX -->
+        <record id="rule_ph_wht" model="hr.salary.rule">
+            <field name="name">BIR Withholding Tax</field>
+            <field name="code">WHT</field>
+            <field name="sequence">50</field>
+            <field name="category_id" ref="cat_tax"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = not employee.ph_tax_exempt</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# Taxable = Gross - statutory deductions (already negative) - rice de-minimis exemption
+# categories.STAT is negative (deductions stored as negative)
+taxable = categories.GROSS + categories.STAT
+# Subtract non-taxable de minimis already inside ALW (rice up to 2000/mo)
+rice_line = rules.RICE
+taxable -= rice_line.total if rice_line else 0
+tax = payroll.compute_bir_wht(taxable, payslip.pay_schedule or 'monthly')
+result = -tax
+            </field>
+        </record>
+
+        <!-- OTHER DEDUCTION -->
+        <record id="rule_ph_other_ded" model="hr.salary.rule">
+            <field name="name">Other Deductions</field>
+            <field name="code">OTH_DED</field>
+            <field name="sequence">55</field>
+            <field name="category_id" ref="cat_deduction"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.OTH_DED.amount &gt; 0</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -abs(inputs.OTH_DED.amount)</field>
+        </record>
+
+        <!-- NET PAY -->
+        <record id="rule_ph_net" model="hr.salary.rule">
+            <field name="name">Net Pay</field>
+            <field name="code">NET</field>
+            <field name="sequence">100</field>
+            <field name="category_id" ref="cat_net"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories.GROSS + categories.STAT + categories.TAX + categories.DED</field>
+        </record>
+
+        <!-- EMPLOYER COSTS (informational - not deducted from employee) -->
+        <record id="rule_ph_sss_er" model="hr.salary.rule">
+            <field name="name">SSS Employer Share</field>
+            <field name="code">SSS_ER</field>
+            <field name="sequence">110</field>
+            <field name="category_id" ref="cat_employer"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+monthly_basis = categories.BASIC / factor if factor else categories.BASIC
+result = payroll.sss_er(monthly_basis) * factor
+            </field>
+        </record>
+
+        <record id="rule_ph_philhealth_er" model="hr.salary.rule">
+            <field name="name">PhilHealth Employer Share</field>
+            <field name="code">PHIC_ER</field>
+            <field name="sequence">111</field>
+            <field name="category_id" ref="cat_employer"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+monthly_basis = categories.BASIC / factor if factor else categories.BASIC
+ee, er = payroll.compute_philhealth(monthly_basis)
+result = er * factor
+            </field>
+        </record>
+
+        <record id="rule_ph_pagibig_er" model="hr.salary.rule">
+            <field name="name">Pag-IBIG Employer Share</field>
+            <field name="code">HDMF_ER</field>
+            <field name="sequence">112</field>
+            <field name="category_id" ref="cat_employer"/>
+            <field name="struct_id" ref="payroll_structure_ph_regular"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+monthly_basis = categories.BASIC / factor if factor else categories.BASIC
+ee, er = payroll.compute_pagibig(monthly_basis)
+result = er * factor
+            </field>
+        </record>
+
+        <!-- =====================================================================
+             PH - Minimum Wage Earner Structure (tax exempt, statutory only)
+             ===================================================================== -->
+        <record id="rule_mwe_basic" model="hr.salary.rule">
+            <field name="name">Basic Pay (MWE)</field>
+            <field name="code">BASIC</field>
+            <field name="sequence">10</field>
+            <field name="category_id" ref="cat_basic"/>
+            <field name="struct_id" ref="payroll_structure_ph_minimum"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = contract.wage * payslip._period_factor()</field>
+        </record>
+        <record id="rule_mwe_gross" model="hr.salary.rule">
+            <field name="name">Gross Pay</field>
+            <field name="code">GROSS</field>
+            <field name="sequence">30</field>
+            <field name="category_id" ref="cat_gross"/>
+            <field name="struct_id" ref="payroll_structure_ph_minimum"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>
+        </record>
+        <record id="rule_mwe_sss" model="hr.salary.rule">
+            <field name="name">SSS Employee Contribution</field>
+            <field name="code">SSS_EE</field>
+            <field name="sequence">40</field>
+            <field name="category_id" ref="cat_statutory"/>
+            <field name="struct_id" ref="payroll_structure_ph_minimum"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+mb = categories.BASIC / factor if factor else categories.BASIC
+result = -(payroll.sss_ee(mb) * factor)
+            </field>
+        </record>
+        <record id="rule_mwe_phic" model="hr.salary.rule">
+            <field name="name">PhilHealth Employee Contribution</field>
+            <field name="code">PHIC_EE</field>
+            <field name="sequence">41</field>
+            <field name="category_id" ref="cat_statutory"/>
+            <field name="struct_id" ref="payroll_structure_ph_minimum"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+mb = categories.BASIC / factor if factor else categories.BASIC
+result = -(payroll.philhealth_ee(mb) * factor)
+            </field>
+        </record>
+        <record id="rule_mwe_pagibig" model="hr.salary.rule">
+            <field name="name">Pag-IBIG Employee Contribution</field>
+            <field name="code">HDMF_EE</field>
+            <field name="sequence">42</field>
+            <field name="category_id" ref="cat_statutory"/>
+            <field name="struct_id" ref="payroll_structure_ph_minimum"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+factor = payslip._period_factor() or 1.0
+mb = categories.BASIC / factor if factor else categories.BASIC
+result = -(payroll.pagibig_ee(mb) * factor)
+            </field>
+        </record>
+        <record id="rule_mwe_net" model="hr.salary.rule">
+            <field name="name">Net Pay</field>
+            <field name="code">NET</field>
+            <field name="sequence">100</field>
+            <field name="category_id" ref="cat_net"/>
+            <field name="struct_id" ref="payroll_structure_ph_minimum"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories.GROSS + categories.STAT + categories.TAX + categories.DED</field>
+        </record>
+
+        <!-- =====================================================================
+             PH - 13th Month Pay Structure
+             ===================================================================== -->
+        <record id="rule_13th_basic" model="hr.salary.rule">
+            <field name="name">13th Month Basis</field>
+            <field name="code">THIRTEENTH_BASIS</field>
+            <field name="sequence">10</field>
+            <field name="category_id" ref="cat_basic"/>
+            <field name="struct_id" ref="payroll_structure_ph_13th"/>
+            <field name="appears_on_payslip" eval="False"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.THIRTEENTH_BASIS.amount</field>
+        </record>
+        <record id="rule_13th_pay" model="hr.salary.rule">
+            <field name="name">13th Month Pay</field>
+            <field name="code">THIRTEENTH</field>
+            <field name="sequence">20</field>
+            <field name="category_id" ref="cat_allowance"/>
+            <field name="struct_id" ref="payroll_structure_ph_13th"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.THIRTEENTH_BASIS.amount / 12.0</field>
+        </record>
+        <record id="rule_13th_gross" model="hr.salary.rule">
+            <field name="name">Gross 13th Month</field>
+            <field name="code">GROSS</field>
+            <field name="sequence">30</field>
+            <field name="category_id" ref="cat_gross"/>
+            <field name="struct_id" ref="payroll_structure_ph_13th"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = rules.THIRTEENTH.total</field>
+        </record>
+        <record id="rule_13th_tax" model="hr.salary.rule">
+            <field name="name">Withholding Tax (Excess of 90K)</field>
+            <field name="code">WHT</field>
+            <field name="sequence">50</field>
+            <field name="category_id" ref="cat_tax"/>
+            <field name="struct_id" ref="payroll_structure_ph_13th"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+# PHP 90,000 exemption applies cumulatively to 13th month + other bonuses
+thirteenth = rules.THIRTEENTH.total
+taxable = max(thirteenth - 90000.0, 0.0)
+tax = payroll.compute_bir_wht(taxable, 'annual') if taxable else 0.0
+result = -tax
+            </field>
+        </record>
+        <record id="rule_13th_net" model="hr.salary.rule">
+            <field name="name">Net 13th Month</field>
+            <field name="code">NET</field>
+            <field name="sequence">100</field>
+            <field name="category_id" ref="cat_net"/>
+            <field name="struct_id" ref="payroll_structure_ph_13th"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories.GROSS + categories.TAX</field>
+        </record>
+
+        <!-- =====================================================================
+             Annual BIR table for 13th-month over-PHP-90K computation
+             ===================================================================== -->
+        <record id="bir_annual_b1" model="ph.bir.tax.bracket">
+            <field name="name">Annual: 0 - 250,000</field>
+            <field name="period">annual</field>
+            <field name="min_taxable">0</field>
+            <field name="max_taxable">250000</field>
+            <field name="base_tax">0</field>
+            <field name="rate">0</field>
+            <field name="excess_over">0</field>
+        </record>
+        <record id="bir_annual_b2" model="ph.bir.tax.bracket">
+            <field name="name">Annual: 250,001 - 400,000</field>
+            <field name="period">annual</field>
+            <field name="min_taxable">250001</field>
+            <field name="max_taxable">400000</field>
+            <field name="base_tax">0</field>
+            <field name="rate">15</field>
+            <field name="excess_over">250000</field>
+        </record>
+        <record id="bir_annual_b3" model="ph.bir.tax.bracket">
+            <field name="name">Annual: 400,001 - 800,000</field>
+            <field name="period">annual</field>
+            <field name="min_taxable">400001</field>
+            <field name="max_taxable">800000</field>
+            <field name="base_tax">22500</field>
+            <field name="rate">20</field>
+            <field name="excess_over">400000</field>
+        </record>
+        <record id="bir_annual_b4" model="ph.bir.tax.bracket">
+            <field name="name">Annual: 800,001 - 2,000,000</field>
+            <field name="period">annual</field>
+            <field name="min_taxable">800001</field>
+            <field name="max_taxable">2000000</field>
+            <field name="base_tax">102500</field>
+            <field name="rate">25</field>
+            <field name="excess_over">800000</field>
+        </record>
+        <record id="bir_annual_b5" model="ph.bir.tax.bracket">
+            <field name="name">Annual: 2,000,001 - 8,000,000</field>
+            <field name="period">annual</field>
+            <field name="min_taxable">2000001</field>
+            <field name="max_taxable">8000000</field>
+            <field name="base_tax">402500</field>
+            <field name="rate">30</field>
+            <field name="excess_over">2000000</field>
+        </record>
+        <record id="bir_annual_b6" model="ph.bir.tax.bracket">
+            <field name="name">Annual: 8,000,001 and above</field>
+            <field name="period">annual</field>
+            <field name="min_taxable">8000001</field>
+            <field name="max_taxable">0</field>
+            <field name="base_tax">2202500</field>
+            <field name="rate">35</field>
+            <field name="excess_over">8000000</field>
+        </record>
+
+        <!-- Default input types -->
+        <record id="input_type_ot" model="hr.payslip.input.type">
+            <field name="name">Overtime</field>
+            <field name="code">OT</field>
+        </record>
+        <record id="input_type_bonus" model="hr.payslip.input.type">
+            <field name="name">Bonus / Allowance</field>
+            <field name="code">BONUS</field>
+        </record>
+        <record id="input_type_oth_ded" model="hr.payslip.input.type">
+            <field name="name">Other Deduction</field>
+            <field name="code">OTH_DED</field>
+        </record>
+        <record id="input_type_13th_basis" model="hr.payslip.input.type">
+            <field name="name">13th Month Basis</field>
+            <field name="code">THIRTEENTH_BASIS</field>
+        </record>
+
+        <!-- Default the sample structures into a sequence -->
+        <record id="seq_hr_payslip" model="ir.sequence">
+            <field name="name">Payslip Sequence</field>
+            <field name="code">hr.payslip</field>
+            <field name="prefix">PS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

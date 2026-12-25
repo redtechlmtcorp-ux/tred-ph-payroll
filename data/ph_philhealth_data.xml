@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <data>
+        <record id="philhealth_2025" model="ph.philhealth.config">
+            <field name="name">PhilHealth Premium 2025</field>
+            <field name="year">2025</field>
+            <field name="rate">5.0</field>
+            <field name="floor">10000.0</field>
+            <field name="ceiling">100000.0</field>
+            <field name="note">Premium rate 5.0% (50/50 split) per Universal Health Care Act schedule.
+Verify with the latest PhilHealth Circular before relying on this value.</field>
+        </record>
+    </data>
+</odoo>

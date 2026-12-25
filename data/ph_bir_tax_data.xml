@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        BIR Revised Withholding Tax Table (TRAIN Law) effective Jan 1, 2023.
+        Source: BIR RR 11-2018 as amended. Verify before deployment.
+    -->
+    <data>
+        <!-- ===== MONTHLY ===== -->
+        <record id="bir_monthly_b1" model="ph.bir.tax.bracket">
+            <field name="name">Monthly: 0 - 20,833</field>
+            <field name="period">monthly</field>
+            <field name="min_taxable">0</field>
+            <field name="max_taxable">20833</field>
+            <field name="base_tax">0</field>
+            <field name="rate">0</field>
+            <field name="excess_over">0</field>
+            <field name="effective_date">2023-01-01</field>
+        </record>
+        <record id="bir_monthly_b2" model="ph.bir.tax.bracket">
+            <field name="name">Monthly: 20,833.01 - 33,332</field>
+            <field name="period">monthly</field>
+            <field name="min_taxable">20833.01</field>
+            <field name="max_taxable">33332</field>
+            <field name="base_tax">0</field>
+            <field name="rate">15</field>
+            <field name="excess_over">20833</field>
+        </record>
+        <record id="bir_monthly_b3" model="ph.bir.tax.bracket">
+            <field name="name">Monthly: 33,333 - 66,666</field>
+            <field name="period">monthly</field>
+            <field name="min_taxable">33333</field>
+            <field name="max_taxable">66666</field>
+            <field name="base_tax">1875</field>
+            <field name="rate">20</field>
+            <field name="excess_over">33333</field>
+        </record>
+        <record id="bir_monthly_b4" model="ph.bir.tax.bracket">
+            <field name="name">Monthly: 66,667 - 166,666</field>
+            <field name="period">monthly</field>
+            <field name="min_taxable">66667</field>
+            <field name="max_taxable">166666</field>
+            <field name="base_tax">8541.80</field>
+            <field name="rate">25</field>
+            <field name="excess_over">66667</field>
+        </record>
+        <record id="bir_monthly_b5" model="ph.bir.tax.bracket">
+            <field name="name">Monthly: 166,667 - 666,666</field>
+            <field name="period">monthly</field>
+            <field name="min_taxable">166667</field>
+            <field name="max_taxable">666666</field>
+            <field name="base_tax">33541.80</field>
+            <field name="rate">30</field>
+            <field name="excess_over">166667</field>
+        </record>
+        <record id="bir_monthly_b6" model="ph.bir.tax.bracket">
+            <field name="name">Monthly: 666,667 and above</field>
+            <field name="period">monthly</field>
+            <field name="min_taxable">666667</field>
+            <field name="max_taxable">0</field>
+            <field name="base_tax">183541.80</field>
+            <field name="rate">35</field>
+            <field name="excess_over">666667</field>
+        </record>
+
+        <!-- ===== SEMI-MONTHLY ===== -->
+        <record id="bir_semi_b1" model="ph.bir.tax.bracket">
+            <field name="name">Semi-Monthly: 0 - 10,417</field>
+            <field name="period">semi_monthly</field>
+            <field name="min_taxable">0</field>
+            <field name="max_taxable">10417</field>
+            <field name="base_tax">0</field>
+            <field name="rate">0</field>
+            <field name="excess_over">0</field>
+        </record>
+        <record id="bir_semi_b2" model="ph.bir.tax.bracket">
+            <field name="name">Semi-Monthly: 10,417.01 - 16,666</field>
+            <field name="period">semi_monthly</field>
+            <field name="min_taxable">10417.01</field>
+            <field name="max_taxable">16666</field>
+            <field name="base_tax">0</field>
+            <field name="rate">15</field>
+            <field name="excess_over">10417</field>
+        </record>
+        <record id="bir_semi_b3" model="ph.bir.tax.bracket">
+            <field name="name">Semi-Monthly: 16,667 - 33,332</field>
+            <field name="period">semi_monthly</field>
+            <field name="min_taxable">16667</field>
+            <field name="max_taxable">33332</field>
+            <field name="base_tax">937.50</field>
+            <field name="rate">20</field>
+            <field name="excess_over">16667</field>
+        </record>
+        <record id="bir_semi_b4" model="ph.bir.tax.bracket">
+            <field name="name">Semi-Monthly: 33,333 - 83,332</field>
+            <field name="period">semi_monthly</field>
+            <field name="min_taxable">33333</field>
+            <field name="max_taxable">83332</field>
+            <field name="base_tax">4270.70</field>
+            <field name="rate">25</field>
+            <field name="excess_over">33333</field>
+        </record>
+        <record id="bir_semi_b5" model="ph.bir.tax.bracket">
+            <field name="name">Semi-Monthly: 83,333 - 333,332</field>
+            <field name="period">semi_monthly</field>
+            <field name="min_taxable">83333</field>
+            <field name="max_taxable">333332</field>
+            <field name="base_tax">16770.70</field>
+            <field name="rate">30</field>
+            <field name="excess_over">83333</field>
+        </record>
+        <record id="bir_semi_b6" model="ph.bir.tax.bracket">
+            <field name="name">Semi-Monthly: 333,333 and above</field>
+            <field name="period">semi_monthly</field>
+            <field name="min_taxable">333333</field>
+            <field name="max_taxable">0</field>
+            <field name="base_tax">91770.70</field>
+            <field name="rate">35</field>
+            <field name="excess_over">333333</field>
+        </record>
+
+        <!-- ===== WEEKLY ===== -->
+        <record id="bir_weekly_b1" model="ph.bir.tax.bracket">
+            <field name="name">Weekly: 0 - 4,808</field>
+            <field name="period">weekly</field>
+            <field name="min_taxable">0</field>
+            <field name="max_taxable">4808</field>
+            <field name="base_tax">0</field>
+            <field name="rate">0</field>
+            <field name="excess_over">0</field>
+        </record>
+        <record id="bir_weekly_b2" model="ph.bir.tax.bracket">
+            <field name="name">Weekly: 4,808 - 7,691</field>
+            <field name="period">weekly</field>
+            <field name="min_taxable">4808.01</field>
+            <field name="max_taxable">7691</field>
+            <field name="base_tax">0</field>
+            <field name="rate">15</field>
+            <field name="excess_over">4808</field>
+        </record>
+        <record id="bir_weekly_b3" model="ph.bir.tax.bracket">
+            <field name="name">Weekly: 7,692 - 15,384</field>
+            <field name="period">weekly</field>
+            <field name="min_taxable">7692</field>
+            <field name="max_taxable">15384</field>
+            <field name="base_tax">432.60</field>
+            <field name="rate">20</field>
+            <field name="excess_over">7692</field>
+        </record>
+        <record id="bir_weekly_b4" model="ph.bir.tax.bracket">
+            <field name="name">Weekly: 15,385 - 38,461</field>
+            <field name="period">weekly</field>
+            <field name="min_taxable">15385</field>
+            <field name="max_taxable">38461</field>
+            <field name="base_tax">1971.20</field>
+            <field name="rate">25</field>
+            <field name="excess_over">15385</field>
+        </record>
+        <record id="bir_weekly_b5" model="ph.bir.tax.bracket">
+            <field name="name">Weekly: 38,462 - 153,845</field>
+            <field name="period">weekly</field>
+            <field name="min_taxable">38462</field>
+            <field name="max_taxable">153845</field>
+            <field name="base_tax">7740.45</field>
+            <field name="rate">30</field>
+            <field name="excess_over">38462</field>
+        </record>
+        <record id="bir_weekly_b6" model="ph.bir.tax.bracket">
+            <field name="name">Weekly: 153,846 and above</field>
+            <field name="period">weekly</field>
+            <field name="min_taxable">153846</field>
+            <field name="max_taxable">0</field>
+            <field name="base_tax">42355.65</field>
+            <field name="rate">35</field>
+            <field name="excess_over">153846</field>
+        </record>
+
+        <!-- ===== BI-WEEKLY (use weekly x2 for now, configurable) ===== -->
+        <record id="bir_biweekly_b1" model="ph.bir.tax.bracket">
+            <field name="name">Bi-Weekly: 0 - 9,615</field>
+            <field name="period">bi_weekly</field>
+            <field name="min_taxable">0</field>
+            <field name="max_taxable">9615</field>
+            <field name="base_tax">0</field>
+            <field name="rate">0</field>
+            <field name="excess_over">0</field>
+        </record>
+        <record id="bir_biweekly_b2" model="ph.bir.tax.bracket">
+            <field name="name">Bi-Weekly: 9,616 - 15,384</field>
+            <field name="period">bi_weekly</field>
+            <field name="min_taxable">9615.01</field>
+            <field name="max_taxable">15384</field>
+            <field name="base_tax">0</field>
+            <field name="rate">15</field>
+            <field name="excess_over">9615</field>
+        </record>
+        <record id="bir_biweekly_b3" model="ph.bir.tax.bracket">
+            <field name="name">Bi-Weekly: 15,385 - 30,768</field>
+            <field name="period">bi_weekly</field>
+            <field name="min_taxable">15385</field>
+            <field name="max_taxable">30768</field>
+            <field name="base_tax">865.35</field>
+            <field name="rate">20</field>
+            <field name="excess_over">15385</field>
+        </record>
+        <record id="bir_biweekly_b4" model="ph.bir.tax.bracket">
+            <field name="name">Bi-Weekly: 30,769 - 76,922</field>
+            <field name="period">bi_weekly</field>
+            <field name="min_taxable">30769</field>
+            <field name="max_taxable">76922</field>
+            <field name="base_tax">3942.55</field>
+            <field name="rate">25</field>
+            <field name="excess_over">30769</field>
+        </record>
+        <record id="bir_biweekly_b5" model="ph.bir.tax.bracket">
+            <field name="name">Bi-Weekly: 76,923 - 307,690</field>
+            <field name="period">bi_weekly</field>
+            <field name="min_taxable">76923</field>
+            <field name="max_taxable">307690</field>
+            <field name="base_tax">15480.95</field>
+            <field name="rate">30</field>
+            <field name="excess_over">76923</field>
+        </record>
+        <record id="bir_biweekly_b6" model="ph.bir.tax.bracket">
+            <field name="name">Bi-Weekly: 307,691 and above</field>
+            <field name="period">bi_weekly</field>
+            <field name="min_taxable">307691</field>
+            <field name="max_taxable">0</field>
+            <field name="base_tax">84711.30</field>
+            <field name="rate">35</field>
+            <field name="excess_over">307691</field>
+        </record>
+
+        <!-- ===== DAILY ===== -->
+        <record id="bir_daily_b1" model="ph.bir.tax.bracket">
+            <field name="name">Daily: 0 - 685</field>
+            <field name="period">daily</field>
+            <field name="min_taxable">0</field>
+            <field name="max_taxable">685</field>
+            <field name="base_tax">0</field>
+            <field name="rate">0</field>
+            <field name="excess_over">0</field>
+        </record>
+        <record id="bir_daily_b2" model="ph.bir.tax.bracket">
+            <field name="name">Daily: 685.01 - 1,095</field>
+            <field name="period">daily</field>
+            <field name="min_taxable">685.01</field>
+            <field name="max_taxable">1095</field>
+            <field name="base_tax">0</field>
+            <field name="rate">15</field>
+            <field name="excess_over">685</field>
+        </record>
+        <record id="bir_daily_b3" model="ph.bir.tax.bracket">
+            <field name="name">Daily: 1,096 - 2,191</field>
+            <field name="period">daily</field>
+            <field name="min_taxable">1096</field>
+            <field name="max_taxable">2191</field>
+            <field name="base_tax">61.65</field>
+            <field name="rate">20</field>
+            <field name="excess_over">1096</field>
+        </record>
+        <record id="bir_daily_b4" model="ph.bir.tax.bracket">
+            <field name="name">Daily: 2,192 - 5,478</field>
+            <field name="period">daily</field>
+            <field name="min_taxable">2192</field>
+            <field name="max_taxable">5478</field>
+            <field name="base_tax">280.85</field>
+            <field name="rate">25</field>
+            <field name="excess_over">2192</field>
+        </record>
+        <record id="bir_daily_b5" model="ph.bir.tax.bracket">
+            <field name="name">Daily: 5,479 - 21,917</field>
+            <field name="period">daily</field>
+            <field name="min_taxable">5479</field>
+            <field name="max_taxable">21917</field>
+            <field name="base_tax">1102.60</field>
+            <field name="rate">30</field>
+            <field name="excess_over">5479</field>
+        </record>
+        <record id="bir_daily_b6" model="ph.bir.tax.bracket">
+            <field name="name">Daily: 21,918 and above</field>
+            <field name="period">daily</field>
+            <field name="min_taxable">21918</field>
+            <field name="max_taxable">0</field>
+            <field name="base_tax">6034.30</field>
+            <field name="rate">35</field>
+            <field name="excess_over">21918</field>
+        </record>
+    </data>
+</odoo>

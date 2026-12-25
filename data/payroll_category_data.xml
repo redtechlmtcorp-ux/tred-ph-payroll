@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <data>
+        <record id="cat_basic" model="hr.payroll.structure.category">
+            <field name="name">Basic Pay</field>
+            <field name="code">BASIC</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="cat_allowance" model="hr.payroll.structure.category">
+            <field name="name">Allowances</field>
+            <field name="code">ALW</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="cat_gross" model="hr.payroll.structure.category">
+            <field name="name">Gross Pay</field>
+            <field name="code">GROSS</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="cat_statutory" model="hr.payroll.structure.category">
+            <field name="name">Statutory Deductions</field>
+            <field name="code">STAT</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="cat_tax" model="hr.payroll.structure.category">
+            <field name="name">Withholding Tax</field>
+            <field name="code">TAX</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="cat_deduction" model="hr.payroll.structure.category">
+            <field name="name">Other Deductions</field>
+            <field name="code">DED</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="cat_net" model="hr.payroll.structure.category">
+            <field name="name">Net Pay</field>
+            <field name="code">NET</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="cat_employer" model="hr.payroll.structure.category">
+            <field name="name">Employer Cost</field>
+            <field name="code">ER</field>
+            <field name="sequence">80</field>
+        </record>
+    </data>
+</odoo>

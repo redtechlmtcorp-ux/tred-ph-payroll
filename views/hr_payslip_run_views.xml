@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_payslip_run_list" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'draft'" decoration-success="state == 'done'" decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="pay_schedule"/>
+                <field name="slip_count"/>
+                <field name="total_net" sum="Total Net"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_run_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+ <button name="action_compute_all" type="object" string="Compute All" class="oe_highlight" attrs="{'invisible': [('state','!=','draft')]}" />
+ <button name="action_close" type="object" string="Close Batch" class="oe_highlight" attrs="{'invisible': [('state','!=','verify')]}" />
+ <button name="action_cancel" type="object" string="Cancel" attrs="{'invisible': [('state','=','cancel')]}" />
+ <button name="action_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state','not in',['verify','cancel'])]}" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,verify,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Batch name..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="payment_date"/>
+                        </group>
+                        <group>
+                            <field name="pay_schedule"/>
+                            <field name="slip_count"/>
+                            <field name="total_net"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payslips">
+                            <field name="slip_ids">
+                                <tree>
+                                    <field name="number"/>
+                                    <field name="employee_id"/>
+                                    <field name="basic_wage"/>
+                                    <field name="gross_wage"/>
+                                    <field name="total_deductions"/>
+                                    <field name="net_wage" sum="Total Net"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_payslip_run" model="ir.actions.act_window">
+        <field name="name">Payroll Batches</field>
+        <field name="res_model">hr.payslip.run</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
