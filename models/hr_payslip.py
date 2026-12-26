@@ -410,7 +410,12 @@ class HrPayslip(models.Model):
             slip.state = 'verify'
         return True
 
+    def _check_payroll_manager(self):
+        if not self.env.user.has_group('tred_ph_payroll.group_payroll_manager'):
+            raise UserError(_('Only a Payroll Manager can approve or mark payslips paid.'))
+
     def action_payslip_done(self):
+        self._check_payroll_manager()
         for slip in self:
             if slip.state != 'verify':
                 slip.compute_sheet()
@@ -421,6 +426,7 @@ class HrPayslip(models.Model):
         return True
 
     def action_payslip_paid(self):
+        self._check_payroll_manager()
         for slip in self:
             if slip.state != 'done':
                 raise UserError(_('Only done payslips can be marked paid.'))
