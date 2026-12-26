@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_payslip_card">
-        <div style="border: 1px solid #000; width: 190mm; height: 65mm; box-sizing: border-box; padding: 2px; font-size: 9px; overflow: hidden;">
+        <style>.ps-card td, .ps-card th {padding: 0 3px !important; line-height: 1.1 !important; vertical-align: middle;} .ps-card table {margin: 0 !important;}</style>
+        <div class="ps-card" style="border: 1px solid #000; width: 190mm; height: 65mm; box-sizing: border-box; padding: 2px; font-size: 9px; overflow: hidden;">
             <t t-set="earn" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &gt; 0 and l.code not in ('GROSS','NET') and not l.code.endswith('_ER'))"/>
             <t t-set="ded" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &lt; 0 and not l.code.endswith('_ER'))"/>
             <t t-set="wds" t-value="list(o.worked_days_line_ids)"/>
