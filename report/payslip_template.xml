@@ -1,34 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_payslip_card">
-        <div style="border: 1px solid #000; height: 100%; padding: 4px; font-size: 9px; box-sizing: border-box; overflow: hidden;">
-            <t t-set="cur" t-value="o.currency_id"/>
-            <t t-set="earn" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &gt; 0 and l.code not in ('NET','GROSS','BASIC'))"/>
-            <t t-set="ded" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &lt; 0)"/>
-            <div style="text-align: center; font-size: 11px;">
-                <strong t-esc="o.company_id.name"/><br/>
-                <span style="font-size: 8px;">Earning Statement and Pay Advise (PAYSLIP)</span>
+        <div style="border: 1px solid #000; height: 100%; padding: 6px; font-size: 10px; box-sizing: border-box; overflow: hidden;">
+            <t t-set="earn" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &gt; 0 and l.code not in ('GROSS','NET') and not l.code.endswith('_ER'))"/>
+            <t t-set="ded" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &lt; 0 and not l.code.endswith('_ER'))"/>
+            <div style="text-align: center;">
+                <strong style="font-size: 12px;" t-esc="o.company_id.name"/><br/>
+                <span style="font-size: 9px;">Earning Statement and Pay Advise (PAYSLIP)</span>
             </div>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 3px;" class="table table-bordered table-sm">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 4px;">
                 <tr>
-                    <td style="width: 22%;"><strong>Name</strong></td>
-                    <td colspan="3"><span t-field="o.employee_id.name"/></td>
+                    <td style="width: 25%;"><strong>Name</strong></td>
+                    <td colspan="3"><strong><span t-esc="o.employee_id.name"/></strong></td>
                 </tr>
                 <tr>
                     <td><strong>Position</strong></td>
-                    <td style="width: 28%;"><span t-field="o.employee_id.job_title"/></td>
-                    <td style="width: 22%;"><strong>Pay Date</strong></td>
-                    <td><span t-field="o.payment_date"/></td>
+                    <td style="width: 40%;"><span t-esc="o.employee_id.job_title or ''"/></td>
+                    <td style="width: 20%;"><strong>Pay Date</strong></td>
+                    <td><span t-esc="o.payment_date and o.payment_date.strftime('%b %d, %Y') or ''"/></td>
                 </tr>
                 <tr>
                     <td><strong>Period</strong></td>
-                    <td colspan="3"><span t-field="o.date_from"/> to <span t-field="o.date_to"/> (<span t-field="o.pay_schedule"/>)</td>
+                    <td colspan="3"><span t-esc="o.date_from.strftime('%b %d')"/> - <span t-esc="o.date_to.strftime('%b %d, %Y')"/></td>
                 </tr>
             </table>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 4px;" class="table table-bordered table-sm">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 5px;" class="table table-bordered table-sm">
                 <thead>
-                    <tr>
-                        <th style="width: 40%;">Worked Days</th>
+                    <tr style="background: #eee;">
+                        <th style="text-align: left;">Worked Days</th>
                         <th class="text-end">Days</th>
                         <th class="text-end">Hours</th>
                     </tr>
@@ -41,13 +40,13 @@
                     </tr>
                 </tbody>
             </table>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 4px;" class="table table-bordered table-sm">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 5px;" class="table table-bordered table-sm">
                 <thead>
-                    <tr>
-                        <th>Earnings</th>
-                        <th class="text-end">Amount</th>
-                        <th>Deductions</th>
-                        <th class="text-end">Amount</th>
+                    <tr style="background: #eee;">
+                        <th style="text-align: left;">Earnings</th>
+                        <th class="text-end">Amount (PHP)</th>
+                        <th style="text-align: left;">Deductions</th>
+                        <th class="text-end">Amount (PHP)</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,24 +60,24 @@
                     </tr>
                 </tbody>
             </table>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 4px;" class="table table-bordered table-sm">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 5px;" class="table table-bordered table-sm">
                 <tr>
                     <td><strong>Gross Income</strong></td>
-                    <td class="text-end"><span t-field="o.gross_wage" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                    <td class="text-end"><span t-esc="'{:,.2f}'.format(o.gross_wage)"/></td>
                 </tr>
                 <tr>
                     <td><strong>Total Deductions</strong></td>
-                    <td class="text-end"><span t-field="o.total_deductions" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                    <td class="text-end"><span t-esc="'{:,.2f}'.format(o.total_deductions)"/></td>
                 </tr>
-                <tr>
-                    <td><strong>NET PAY</strong></td>
-                    <td class="text-end"><strong><span t-field="o.net_wage" t-options="{'widget': 'monetary', 'display_currency': cur}"/></strong></td>
+                <tr style="background: #eee;">
+                    <td><strong style="font-size: 12px;">NET PAY</strong></td>
+                    <td class="text-end"><strong style="font-size: 12px;"><span t-esc="'{:,.2f}'.format(o.net_wage)"/></strong></td>
                 </tr>
             </table>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 6px;" class="table table-bordered table-sm">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 8px;" class="table table-bordered table-sm">
                 <tr>
-                    <td style="height: 26px; width: 50%; vertical-align: bottom;" class="text-center">Prepared By</td>
-                    <td style="height: 26px; width: 50%; vertical-align: bottom;" class="text-center">Received By: <span t-esc="o.employee_id.name"/></td>
+                    <td style="height: 28px; width: 50%; vertical-align: bottom; text-align: center;">Prepared By</td>
+                    <td style="height: 28px; width: 50%; vertical-align: bottom; text-align: center;">Received By: <span t-esc="o.employee_id.name"/></td>
                 </tr>
             </table>
         </div>
