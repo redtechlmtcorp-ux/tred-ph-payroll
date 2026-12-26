@@ -192,7 +192,10 @@ class HrPayslip(models.Model):
             ('check_in', '<=', datetime.combine(date_to, datetime.max.time())),
         ]
         attendances = self.env['hr.attendance'].search(att_domain)
-        att_hours = sum(attendances.mapped('worked_hours') or [0.0])
+        # Regular hours follow the 8-hour rule (8 AM-5 PM, lunch 12-1), capped at 8/day.
+        att_hours = sum(attendances.mapped('x_reg_hours') or [0.0])
+        # Overtime counts only when approved by the Head of Technical.
+        ot_approved_hours = sum(attendances.mapped('x_ot_approved_hours') or [0.0])
         att_days = att_hours / (contract.working_hours_per_day or 8.0) if att_hours else 0.0
 
         # 2. Approved leaves overlapping the period
@@ -254,6 +257,16 @@ class HrPayslip(models.Model):
             'work_entry_type': 'attendance',
             'sequence': 10,
         })
+        if ot_approved_hours:
+            worked.append({
+                'payslip_id': self.id,
+                'name': _('Approved Overtime'),
+                'code': 'OT_APPROVED',
+                'number_of_days': ot_approved_hours / (contract.working_hours_per_day or 8.0),
+                'number_of_hours': ot_approved_hours,
+                'work_entry_type': 'attendance',
+                'sequence': 15,
+            })
         if paid_leave_days:
             worked.append({
                 'payslip_id': self.id,
