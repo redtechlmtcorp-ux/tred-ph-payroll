@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="paperformat_payslip_quarter" model="report.paperformat">
+        <field name="name">Payslip - 4 per page</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
     <record id="action_report_payslip" model="ir.actions.report">
         <field name="name">Payslip</field>
         <field name="model">hr.payslip</field>
         <field name="report_type">qweb-pdf</field>
+        <field name="paperformat_id" ref="paperformat_payslip_quarter"/>
         <field name="report_name">tred_ph_payroll.report_payslip</field>
         <field name="report_file">tred_ph_payroll.report_payslip</field>
         <field name="binding_model_id" ref="model_hr_payslip"/>
