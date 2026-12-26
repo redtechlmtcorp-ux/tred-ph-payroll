@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_payslip_card">
-        <div style="border: 1px solid #000; height: 100%; padding: 8px; font-size: 12px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="border: 1px solid #000; height: 100%; padding: 10px; font-size: 14px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column;">
             <t t-set="earn" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &gt; 0 and l.code not in ('GROSS','NET') and not l.code.endswith('_ER'))"/>
             <t t-set="ded" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &lt; 0 and not l.code.endswith('_ER'))"/>
             <div style="text-align: center;">
-                <strong style="font-size: 14px;" t-esc="o.company_id.name"/><br/>
-                <span style="font-size: 10px;">Earning Statement and Pay Advise (PAYSLIP)</span>
+                <strong style="font-size: 16px;" t-esc="o.company_id.name"/><br/>
+                <span style="font-size: 12px;">Earning Statement and Pay Advise (PAYSLIP)</span>
             </div>
             <table style="width: 100%; border-collapse: collapse; margin-top: 6px;">
                 <tr>
@@ -70,8 +70,8 @@
                     <td class="text-end"><span t-esc="'{:,.2f}'.format(o.total_deductions)"/></td>
                 </tr>
                 <tr style="background: #eee;">
-                    <td><strong style="font-size: 12px;">NET PAY</strong></td>
-                    <td class="text-end"><strong style="font-size: 12px;"><span t-esc="'{:,.2f}'.format(o.net_wage)"/></strong></td>
+                    <td><strong style="font-size: 14px;">NET PAY</strong></td>
+                    <td class="text-end"><strong style="font-size: 14px;"><span t-esc="'{:,.2f}'.format(o.net_wage)"/></strong></td>
                 </tr>
             </table>
             <table style="width: 100%; border-collapse: collapse; margin-top: auto;" class="table table-bordered table-sm">
@@ -86,7 +86,7 @@
     <template id="report_payslip">
         <t t-call="web.html_container">
             <t t-foreach="pages" t-as="page">
-                <div class="page" style="page-break-after: always; height: 270mm;">
+                <div class="page" t-attf-style="height: 265mm; overflow: hidden; #{page_last and 'page-break-after: auto;' or 'page-break-after: always;'}">
                     <table style="width: 100%; height: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed;">
                         <tr style="height: 50%;">
                             <td style="width: 50%; vertical-align: top;">
