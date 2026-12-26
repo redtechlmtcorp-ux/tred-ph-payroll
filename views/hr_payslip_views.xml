@@ -29,7 +29,6 @@
  <button name="action_compute" type="object" string="Compute Sheet" class="oe_highlight" attrs="{'invisible': [('state','not in',['draft','verify'])]}" />
  <button name="action_payslip_done" type="object" string="Confirm" class="oe_highlight" attrs="{'invisible': [('state','!=','verify')]}" />
  <button name="action_payslip_paid" type="object" string="Mark as Paid" attrs="{'invisible': [('state','!=','done')]}" />
- <button name="action_delete_payslip" type="object" string="Delete" class="btn-danger" confirm="Delete this payslip? This cannot be undone." attrs="{'invisible': [('state','not in',['draft','cancel'])]}" />
  <button name="action_payslip_cancel" type="object" string="Cancel" attrs="{'invisible': [('state','in',['cancel'])]}" />
  <button name="action_payslip_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state','not in',['verify','cancel'])]}" />
                     <field name="state" widget="statusbar" statusbar_visible="draft,verify,done,paid"/>
@@ -152,5 +151,13 @@
         <field name="res_model">hr.payslip</field>
         <field name="view_mode">tree,form</field>
         <field name="search_view_id" ref="view_hr_payslip_search"/>
+    </record>
+    <record id="action_hr_payslip_delete" model="ir.actions.server">
+        <field name="name">Delete Payslip</field>
+        <field name="model_id" ref="model_hr_payslip"/>
+        <field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_delete_payslip()</field>
     </record>
 </odoo>
