@@ -228,7 +228,8 @@ class HrPayslip(models.Model):
         ts_hours = sum(ts_lines.mapped('unit_amount') or [0.0])
 
         # If no attendance was tracked, fall back to scheduled working days
-        if att_days == 0.0 and att_hours == 0.0:
+        # Use the work calendar only when there is no attendance at all for the period.
+        if not attendances:
             cal = contract.resource_calendar_id or self.employee_id.resource_calendar_id
             if cal:
                 try:
