@@ -1,130 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="report_payslip_document">
-        <t t-call="web.external_layout">
+    <template id="report_payslip_card">
+        <div style="border: 1px solid #000; height: 100%; padding: 4px; font-size: 9px; box-sizing: border-box; overflow: hidden;">
             <t t-set="cur" t-value="o.currency_id"/>
             <t t-set="earn" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &gt; 0 and l.code not in ('NET','GROSS','BASIC'))"/>
             <t t-set="ded" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &lt; 0)"/>
-            <div class="page" style="font-size: 11px;">
-                <table class="table table-bordered" style="margin-bottom: 0;">
-                    <tr>
-                        <td colspan="4" class="text-center" style="font-size: 14px;">
-                            <strong t-esc="o.company_id.name"/><br/>
-                            <span style="font-size: 10px;">Earning Statement and Pay Advise (PAYSLIP)</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="width: 15%;"><strong>Employee No</strong></td>
-                        <td style="width: 35%;"><span t-field="o.employee_id.barcode"/></td>
-                        <td style="width: 20%;"><strong>Pay Period</strong></td>
-                        <td style="width: 30%;"><span t-field="o.date_from"/> to <span t-field="o.date_to"/></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Name</strong></td>
-                        <td><span t-field="o.employee_id.name"/></td>
-                        <td><strong>Pay Schedule</strong></td>
-                        <td><span t-field="o.pay_schedule"/></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Position</strong></td>
-                        <td><span t-field="o.employee_id.job_title"/></td>
-                        <td><strong>Pay Date</strong></td>
-                        <td><span t-field="o.payment_date"/></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Department</strong></td>
-                        <td><span t-field="o.employee_id.department_id.name"/></td>
-                        <td><strong>Payslip No.</strong></td>
-                        <td><span t-field="o.number"/></td>
-                    </tr>
-                </table>
-
-                <table class="table table-bordered" style="margin-top: 6px;">
-                    <thead>
-                        <tr>
-                            <th colspan="4" class="text-center">WORKED DAYS AND HOURS</th>
-                            <th colspan="2" class="text-center">DEDUCTIONS</th>
-                        </tr>
-                        <tr>
-                            <th>Description</th>
-                            <th>Type</th>
-                            <th class="text-end">Days</th>
-                            <th class="text-end">Hours</th>
-                            <th>Code</th>
-                            <th class="text-end">Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr t-foreach="range(max(len(o.worked_days_line_ids), len(ded)))" t-as="i">
-                            <t t-set="wd" t-value="o.worked_days_line_ids[i] if i &lt; len(o.worked_days_line_ids) else None"/>
-                            <t t-set="dd" t-value="ded[i] if i &lt; len(ded) else None"/>
-                            <td><span t-esc="wd.name if wd else ''"/></td>
-                            <td><t t-if="wd"><span t-field="wd.work_entry_type"/></t></td>
-                            <td class="text-end"><span t-esc="'%.2f' % wd.number_of_days if wd else ''"/></td>
-                            <td class="text-end"><span t-esc="'%.2f' % wd.number_of_hours if wd else ''"/></td>
-                            <td><span t-esc="dd.name if dd else ''"/></td>
-                            <td class="text-end"><span t-esc="'{:,.2f}'.format(-dd.total) if dd else ''"/></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <table class="table table-bordered" style="margin-top: 6px;">
-                    <thead>
-                        <tr>
-                            <th colspan="2" class="text-center">EARNINGS</th>
-                            <th colspan="2" class="text-center">EMPLOYER SHARE (for reference)</th>
-                        </tr>
-                        <tr>
-                            <th>Description</th>
-                            <th class="text-end">Amount</th>
-                            <th>Description</th>
-                            <th class="text-end">Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr t-foreach="range(max(len(earn), 1))" t-as="i">
-                            <t t-set="e" t-value="earn[i] if i &lt; len(earn) else None"/>
-                            <td><span t-esc="e.name if e else ''"/></td>
-                            <td class="text-end"><span t-esc="'{:,.2f}'.format(e.total) if e else ''"/></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <table class="table table-bordered" style="margin-top: 6px;">
-                    <tr>
-                        <td style="width: 60%;"><strong>Gross Income</strong></td>
-                        <td class="text-end"><span t-field="o.gross_wage" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Total Deductions</strong></td>
-                        <td class="text-end"><span t-field="o.total_deductions" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
-                    </tr>
-                    <tr>
-                        <td><strong>NET PAY</strong></td>
-                        <td class="text-end"><strong><span t-field="o.net_wage" t-options="{'widget': 'monetary', 'display_currency': cur}"/></strong></td>
-                    </tr>
-                </table>
-
-                <table class="table table-bordered" style="margin-top: 14px;">
-                    <tr>
-                        <td style="height: 50px; width: 50%; vertical-align: bottom;" class="text-center">Prepared By</td>
-                        <td style="height: 50px; width: 50%; vertical-align: bottom;" class="text-center">Received By: <span t-field="o.employee_id.name"/></td>
-                    </tr>
-                </table>
-
-                <div class="mt-2" t-if="o.note">
-                    <small><em><span t-field="o.note"/></em></small>
-                </div>
+            <div style="text-align: center; font-size: 11px;">
+                <strong t-esc="o.company_id.name"/><br/>
+                <span style="font-size: 8px;">Earning Statement and Pay Advise (PAYSLIP)</span>
             </div>
-        </t>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 3px;" class="table table-bordered table-sm">
+                <tr>
+                    <td style="width: 22%;"><strong>Name</strong></td>
+                    <td colspan="3"><span t-field="o.employee_id.name"/></td>
+                </tr>
+                <tr>
+                    <td><strong>Position</strong></td>
+                    <td style="width: 28%;"><span t-field="o.employee_id.job_title"/></td>
+                    <td style="width: 22%;"><strong>Pay Date</strong></td>
+                    <td><span t-field="o.payment_date"/></td>
+                </tr>
+                <tr>
+                    <td><strong>Period</strong></td>
+                    <td colspan="3"><span t-field="o.date_from"/> to <span t-field="o.date_to"/> (<span t-field="o.pay_schedule"/>)</td>
+                </tr>
+            </table>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 4px;" class="table table-bordered table-sm">
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">Worked Days</th>
+                        <th class="text-end">Days</th>
+                        <th class="text-end">Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="o.worked_days_line_ids" t-as="wd">
+                        <td><span t-esc="wd.name"/></td>
+                        <td class="text-end"><span t-esc="'%.2f' % wd.number_of_days"/></td>
+                        <td class="text-end"><span t-esc="'%.2f' % wd.number_of_hours"/></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 4px;" class="table table-bordered table-sm">
+                <thead>
+                    <tr>
+                        <th>Earnings</th>
+                        <th class="text-end">Amount</th>
+                        <th>Deductions</th>
+                        <th class="text-end">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="range(max(len(earn), len(ded), 1))" t-as="i">
+                        <t t-set="e" t-value="earn[i] if i &lt; len(earn) else None"/>
+                        <t t-set="dd" t-value="ded[i] if i &lt; len(ded) else None"/>
+                        <td><span t-esc="e.name if e else ''"/></td>
+                        <td class="text-end"><span t-esc="'{:,.2f}'.format(e.total) if e else ''"/></td>
+                        <td><span t-esc="dd.name if dd else ''"/></td>
+                        <td class="text-end"><span t-esc="'{:,.2f}'.format(-dd.total) if dd else ''"/></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 4px;" class="table table-bordered table-sm">
+                <tr>
+                    <td><strong>Gross Income</strong></td>
+                    <td class="text-end"><span t-field="o.gross_wage" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                </tr>
+                <tr>
+                    <td><strong>Total Deductions</strong></td>
+                    <td class="text-end"><span t-field="o.total_deductions" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                </tr>
+                <tr>
+                    <td><strong>NET PAY</strong></td>
+                    <td class="text-end"><strong><span t-field="o.net_wage" t-options="{'widget': 'monetary', 'display_currency': cur}"/></strong></td>
+                </tr>
+            </table>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 6px;" class="table table-bordered table-sm">
+                <tr>
+                    <td style="height: 26px; width: 50%; vertical-align: bottom;" class="text-center">Prepared By</td>
+                    <td style="height: 26px; width: 50%; vertical-align: bottom;" class="text-center">Received By: <span t-esc="o.employee_id.name"/></td>
+                </tr>
+            </table>
+        </div>
     </template>
 
     <template id="report_payslip">
         <t t-call="web.html_container">
-            <t t-foreach="docs" t-as="o">
-                <t t-call="tred_ph_payroll.report_payslip_document" t-lang="o.employee_id.lang or 'en_US'"/>
+            <t t-foreach="pages" t-as="page">
+                <div class="page" style="page-break-after: always; height: 270mm;">
+                    <table style="width: 100%; height: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed;">
+                        <tr style="height: 50%;">
+                            <td style="width: 50%; vertical-align: top;">
+                                <t t-if="page[0]"><t t-set="o" t-value="page[0]"/><t t-call="tred_ph_payroll.report_payslip_card"/></t>
+                            </td>
+                            <td style="width: 50%; vertical-align: top;">
+                                <t t-if="page[1]"><t t-set="o" t-value="page[1]"/><t t-call="tred_ph_payroll.report_payslip_card"/></t>
+                            </td>
+                        </tr>
+                        <tr style="height: 50%;">
+                            <td style="width: 50%; vertical-align: top;">
+                                <t t-if="page[2]"><t t-set="o" t-value="page[2]"/><t t-call="tred_ph_payroll.report_payslip_card"/></t>
+                            </td>
+                            <td style="width: 50%; vertical-align: top;">
+                                <t t-if="page[3]"><t t-set="o" t-value="page[3]"/><t t-call="tred_ph_payroll.report_payslip_card"/></t>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
             </t>
         </t>
     </template>
