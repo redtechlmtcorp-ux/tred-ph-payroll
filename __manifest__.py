@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'TRED Philippine Payroll',
-    'version': '16.0.13.0.0',
+    'version': '16.0.14.0.0',
     'category': 'Human Resources/Payroll',
     'summary': 'Philippine payroll system for Odoo CE 16 with HR, Attendance, Time Off, Timesheets and Accounting integration.',
     'description': """
