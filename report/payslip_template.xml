@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_payslip_card">
-        <div style="border: 1px solid #000; height: 100%; padding: 10px; font-size: 14px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="border: 1px solid #000; width: 100mm; height: 128mm; padding: 10px; font-size: 14px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column;">
             <t t-set="earn" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &gt; 0 and l.code not in ('GROSS','NET') and not l.code.endswith('_ER'))"/>
             <t t-set="ded" t-value="o.line_ids.filtered(lambda l: l.appears_on_payslip and l.total &lt; 0 and not l.code.endswith('_ER'))"/>
             <div style="text-align: center;">
@@ -87,8 +87,8 @@
         <t t-call="web.html_container">
             <t t-foreach="pages" t-as="page">
                 <div class="page" t-attf-style="height: 265mm; overflow: hidden; #{page_last and 'page-break-after: auto;' or 'page-break-after: always;'}">
-                    <table style="width: 100%; height: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed;">
-                        <tr style="height: 50%;">
+                    <table style="width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed;">
+                        <tr style="height: 132mm;">
                             <td style="width: 50%; vertical-align: top;">
                                 <t t-if="page[0]"><t t-set="o" t-value="page[0]"/><t t-call="tred_ph_payroll.report_payslip_card"/></t>
                             </td>
@@ -96,7 +96,7 @@
                                 <t t-if="page[1]"><t t-set="o" t-value="page[1]"/><t t-call="tred_ph_payroll.report_payslip_card"/></t>
                             </td>
                         </tr>
-                        <tr style="height: 50%;">
+                        <tr style="height: 132mm;">
                             <td style="width: 50%; vertical-align: top;">
                                 <t t-if="page[2]"><t t-set="o" t-value="page[2]"/><t t-call="tred_ph_payroll.report_payslip_card"/></t>
                             </td>
