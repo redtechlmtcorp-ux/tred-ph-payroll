@@ -29,6 +29,7 @@
  <button name="action_compute" type="object" string="Compute Sheet" class="oe_highlight" attrs="{'invisible': [('state','not in',['draft','verify'])]}" />
  <button name="action_payslip_done" type="object" string="Confirm" class="oe_highlight" attrs="{'invisible': [('state','!=','verify')]}" />
  <button name="action_payslip_paid" type="object" string="Mark as Paid" attrs="{'invisible': [('state','!=','done')]}" />
+ <button name="action_delete_payslip" type="object" string="Delete" class="btn-danger" confirm="Delete this payslip? This cannot be undone." attrs="{'invisible': [('state','not in',['draft','cancel'])]}" />
  <button name="action_payslip_cancel" type="object" string="Cancel" attrs="{'invisible': [('state','in',['cancel'])]}" />
  <button name="action_payslip_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state','not in',['verify','cancel'])]}" />
                     <field name="state" widget="statusbar" statusbar_visible="draft,verify,done,paid"/>

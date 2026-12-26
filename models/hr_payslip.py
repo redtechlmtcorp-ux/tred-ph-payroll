@@ -432,6 +432,14 @@ class HrPayslip(models.Model):
                 raise UserError(_('Only done payslips can be marked paid.'))
             slip.state = 'paid'
 
+    def action_delete_payslip(self):
+        self._check_payroll_manager()
+        for slip in self:
+            if slip.state not in ('draft', 'cancel'):
+                raise UserError(_('Only draft or cancelled payslips can be deleted.'))
+        self.unlink()
+        return {'type': 'ir.actions.act_window_close'}
+
     def action_payslip_cancel(self):
         for slip in self:
             if slip.move_id and slip.move_id.state == 'posted':
