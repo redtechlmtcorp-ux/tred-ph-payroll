@@ -24,6 +24,7 @@
             <form>
                 <header>
  <button name="action_compute_all" type="object" string="Compute All" class="oe_highlight" attrs="{'invisible': [('state','!=','draft')]}" />
+ <button name="action_print_payslips" type="object" string="Print Payslips" />
  <button name="action_close" type="object" string="Close Batch" class="oe_highlight" attrs="{'invisible': [('state','!=','verify')]}" />
  <button name="action_cancel" type="object" string="Cancel" attrs="{'invisible': [('state','=','cancel')]}" />
  <button name="action_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state','not in',['verify','cancel'])]}" />

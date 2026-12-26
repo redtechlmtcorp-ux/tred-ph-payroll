@@ -36,6 +36,12 @@ class HrPayslipRun(models.Model):
     currency_id = fields.Many2one('res.currency', related='company_id.currency_id')
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company)
 
+    def action_print_payslips(self):
+        self.ensure_one()
+        if not self.slip_ids:
+            raise UserError(_('This batch has no payslips to print.'))
+        return self.env.ref('tred_ph_payroll.action_report_payslip').report_action(self.slip_ids)
+
     @api.depends('slip_ids', 'slip_ids.net_wage')
     def _compute_counts(self):
         for run in self:
