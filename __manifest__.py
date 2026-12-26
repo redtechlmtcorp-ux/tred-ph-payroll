@@ -68,6 +68,7 @@ Features:
         # reports
         'report/payslip_report.xml',
         'report/payslip_template.xml',
+        'report/hours_summary_template.xml',
     ],
     'installable': True,
     'application': True,

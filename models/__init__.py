@@ -15,3 +15,4 @@ from . import ph_philhealth
 from . import ph_pagibig
 from . import ph_bir_tax
 from . import res_config_settings
+from . import hours_summary_report
