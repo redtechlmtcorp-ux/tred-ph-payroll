@@ -59,7 +59,7 @@
                             <t t-set="wd" t-value="o.worked_days_line_ids[i] if i &lt; len(o.worked_days_line_ids) else None"/>
                             <t t-set="dd" t-value="ded[i] if i &lt; len(ded) else None"/>
                             <td><span t-esc="wd.name if wd else ''"/></td>
-                            <td><span t-esc="wd.work_entry_type_id.name if wd and wd.work_entry_type_id else ''"/></td>
+                            <td><t t-if="wd"><span t-field="wd.work_entry_type"/></t></td>
                             <td class="text-end"><span t-esc="'%.2f' % wd.number_of_days if wd else ''"/></td>
                             <td class="text-end"><span t-esc="'%.2f' % wd.number_of_hours if wd else ''"/></td>
                             <td><span t-esc="dd.name if dd else ''"/></td>
