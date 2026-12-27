@@ -227,27 +227,7 @@ class HrPayslip(models.Model):
         ])
         ts_hours = sum(ts_lines.mapped('unit_amount') or [0.0])
 
-        # If no attendance was tracked, fall back to scheduled working days
-        # Use the work calendar only when there is no attendance at all for the period.
-        if not attendances:
-            cal = contract.resource_calendar_id or self.employee_id.resource_calendar_id
-            if cal:
-                try:
-                    data = cal.get_work_hours_count(
-                        datetime.combine(date_from, datetime.min.time()),
-                        datetime.combine(date_to, datetime.max.time()),
-                        compute_leaves=False,
-                    )
-                    att_hours = data or 0.0
-                    att_days = att_hours / (contract.working_hours_per_day or 8.0)
-                except Exception:
-                    # safe fallback: count weekdays
-                    d = date_from
-                    while d <= date_to:
-                        if d.weekday() < 5:
-                            att_days += 1
-                        d += timedelta(days=1)
-                    att_hours = att_days * (contract.working_hours_per_day or 8.0)
+        # Kiosk attendance only: no attendance in the period means zero worked days.
 
         worked.append({
             'payslip_id': self.id,
