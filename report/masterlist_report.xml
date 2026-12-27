@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_masterlist" model="report.paperformat">
+        <field name="name">Employee Masterlist - Landscape</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_masterlist" model="ir.actions.report">
+        <field name="name">Employee Masterlist</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tred_ph_payroll.report_masterlist</field>
+        <field name="report_file">tred_ph_payroll.report_masterlist</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_masterlist"/>
+        <field name="print_report_name">'Employee Masterlist'</field>
+    </record>
+
+    <template id="report_masterlist">
+        <t t-call="web.html_container">
+            <div class="page" style="font-size: 10px;">
+                <h4 class="text-center" style="margin: 0 0 6px 0;">TECHNO RELIABLE ELECTRONIC DISTRIBUTION OPC - EMPLOYEE MASTERLIST</h4>
+                <table class="table table-bordered table-sm" style="table-layout: auto;">
+                    <thead>
+                        <tr style="background: #e6e6e6;">
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Team</th>
+                            <th>Position</th>
+                            <th>Employment Type</th>
+                            <th>Assignment</th>
+                            <th>Date Hired</th>
+                            <th class="text-end">Daily Rate</th>
+                            <th class="text-end">Hourly Rate</th>
+                            <th class="text-end">Allowance / Day</th>
+                            <th>TIN</th>
+                            <th>SSS No.</th>
+                            <th>PhilHealth No.</th>
+                            <th>Pag-IBIG No.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="docs" t-as="e">
+                            <t t-set="c" t-value="e.contract_id"/>
+                            <t t-set="daily" t-value="(c.daily_wage if c and c.wage_type == 'daily' else ((c.wage / c.working_days_per_month) if c and c.working_days_per_month else 0.0))"/>
+                            <t t-set="hourly" t-value="(c.hourly_wage if c and c.hourly_wage else ((daily / (c.working_hours_per_day or 8.0)) if c else 0.0))"/>
+                            <td><span t-esc="e.x_employee_code or ''"/></td>
+                            <td><span t-esc="e.name"/></td>
+                            <td><span t-esc="e.x_team or ''"/></td>
+                            <td><span t-esc="e.job_title or (e.job_id.name if e.job_id else '')"/></td>
+                            <td><span t-esc="dict(e._fields['x_employment_type'].selection).get(e.x_employment_type, '') if e.x_employment_type else ''"/></td>
+                            <td><span t-esc="e.x_assignment or ''"/></td>
+                            <td><span t-esc="e.x_date_hired.strftime('%b %d, %Y') if e.x_date_hired else ''"/></td>
+                            <td class="text-end"><span t-esc="'{:,.2f}'.format(daily)"/></td>
+                            <td class="text-end"><span t-esc="'{:,.2f}'.format(hourly)"/></td>
+                            <td class="text-end"><span t-esc="'{:,.2f}'.format(e.x_allowance_per_day or 0.0)"/></td>
+                            <td><span t-esc="e.ph_tin or ''"/></td>
+                            <td><span t-esc="e.ph_sss_no or ''"/></td>
+                            <td><span t-esc="e.ph_philhealth_no or ''"/></td>
+                            <td><span t-esc="e.ph_pagibig_no or ''"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 6px;">Total employees: <span t-esc="len(docs)"/></p>
+            </div>
+        </t>
+    </template>
+</odoo>
