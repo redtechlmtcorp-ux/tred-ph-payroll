@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_payroll_summary" model="report.paperformat">
+        <field name="name">Payroll Summary - Landscape</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_payroll_summary" model="ir.actions.report">
+        <field name="name">Payroll Summary</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tred_ph_payroll.report_payroll_summary</field>
+        <field name="report_file">tred_ph_payroll.report_payroll_summary</field>
+        <field name="binding_model_id" ref="model_hr_payslip_run"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_payroll_summary"/>
+        <field name="print_report_name">'Payroll Summary - %s' % (object.name or '')</field>
+    </record>
+
+    <template id="report_payroll_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="font-size: 10px;">
+                    <h4 class="text-center" style="margin: 0 0 4px 0;">TECHNO RELIABLE ELECTRONIC DISTRIBUTION OPC - AUTOMATED PAYROLL</h4>
+                    <p class="text-center" style="margin: 0 0 6px 0;">
+                        <strong>Batch:</strong> <span t-esc="o.name"/> &#160;|&#160;
+                        <strong>Period:</strong> <span t-esc="o.date_start.strftime('%b %d, %Y')"/> to <span t-esc="o.date_end.strftime('%b %d, %Y')"/> &#160;|&#160;
+                        <strong>Payment Date:</strong> <span t-esc="o.payment_date.strftime('%b %d, %Y') if o.payment_date else ''"/>
+                    </p>
+                    <table class="table table-bordered table-sm">
+                        <thead>
+                            <tr style="background: #e6e6e6;">
+                                <th>Employee ID</th>
+                                <th>Surname</th>
+                                <th>Given Name</th>
+                                <th>Position</th>
+                                <th class="text-end">Rate / Day</th>
+                                <th class="text-end">Days Worked</th>
+                                <th class="text-end">Gross Total</th>
+                                <th class="text-end">SSS</th>
+                                <th class="text-end">PhilHealth</th>
+                                <th class="text-end">Pag-IBIG</th>
+                                <th class="text-end">Total Deductions</th>
+                                <th class="text-end">Take Home Pay</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="o.slip_ids" t-as="s">
+                                <t t-set="emp" t-value="s.employee_id"/>
+                                <t t-set="rate" t-value="(s.contract_id.daily_wage if s.contract_id and s.contract_id.wage_type == 'daily' else (s.contract_id.wage / s.contract_id.working_days_per_month if s.contract_id and s.contract_id.working_days_per_month else 0.0))"/>
+                                <t t-set="days" t-value="sum(w.number_of_days for w in s.worked_days_line_ids if w.code == 'WORK100')"/>
+                                <t t-set="sss" t-value="sum(-l.total for l in s.line_ids if l.code == 'SSS_EE')"/>
+                                <t t-set="phic" t-value="sum(-l.total for l in s.line_ids if l.code == 'PHIC_EE')"/>
+                                <t t-set="hdmf" t-value="sum(-l.total for l in s.line_ids if l.code == 'HDMF_EE')"/>
+                                <td><span t-esc="emp.x_employee_code or ''"/></td>
+                                <td><span t-esc="emp.name.split(' ')[-1] if emp.name else ''"/></td>
+                                <td><span t-esc="emp.name"/></td>
+                                <td><span t-esc="emp.job_title or ''"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(rate)"/></td>
+                                <td class="text-end"><span t-esc="'%.2f' % days"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(s.gross_wage)"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(sss)"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(phic)"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(hdmf)"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(s.total_deductions)"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(s.net_wage)"/></td>
+                                <td><span t-esc="dict(s._fields['state'].selection).get(s.state, '')"/></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: #e6e6e6; font-weight: bold;">
+                                <td colspan="6">TOTAL (<span t-esc="len(o.slip_ids)"/> active)</td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(o.slip_ids.mapped('gross_wage')))"/></td>
+                                <td colspan="3"></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(o.slip_ids.mapped('total_deductions')))"/></td>
+                                <td class="text-end"><span t-esc="'{:,.2f}'.format(sum(o.slip_ids.mapped('net_wage')))"/></td>
+                                <td>Paid: <span t-esc="len(o.slip_ids.filtered(lambda x: x.state == 'paid'))"/></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

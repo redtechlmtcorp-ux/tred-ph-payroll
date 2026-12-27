@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'TRED Philippine Payroll',
-    'version': '16.0.22.0.0',
+    'version': '16.0.23.0.0',
     'category': 'Human Resources/Payroll',
     'summary': 'Philippine payroll system for Odoo CE 16 with HR, Attendance, Time Off, Timesheets and Accounting integration.',
     'description': """
@@ -69,6 +69,7 @@ Features:
         'report/payslip_report.xml',
         'report/payslip_template.xml',
         'report/masterlist_report.xml',
+        'report/payroll_summary_report.xml',
         'report/hours_summary_template.xml',
     ],
     'installable': True,
